@@ -1,4 +1,11 @@
 from django.conf import settings
+from rest_framework import permissions, status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.response import Response
+
+from .models import SMSOTPVerification  # እንደ models.py ስምዎ ያረጋግጡ
+from .services import send_real_sms_otp  # send_real_sms_otp ያለበትን ፋይል ያረጋግጡ
+
 
 @api_view(['POST'])
 @permission_classes([permissions.AllowAny])
