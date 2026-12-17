@@ -1,14 +1,18 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
 
-// Use 10.0.2.2 for Android Emulator, localhost for iOS/Web, or your LAN IP for physical phone
-const DEFAULT_HOST = 'http://192.168.137.1:8000';
-export const API_URL = `${DEFAULT_HOST}/api`;
+// Use EXPO_PUBLIC_API_URL in production builds (e.g., https://your-backend.onrender.com)
+// Falls back to local backend when running locally
+const rawBaseUrl =
+  process.env.EXPO_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+
+const cleanBaseUrl = rawBaseUrl.replace(/\/+$/, '').replace(/\/api$/, '');
+export const API_URL = `${cleanBaseUrl}/api`;
 
 const api = axios.create({
   baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' },
+  timeout: 20000,
 });
 
 api.interceptors.request.use(async (config) => {
